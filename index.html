@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quote of the Day App</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background: #f4f4f4;
+    text-align:center;
+    padding:20px;
+}
+
+.container{
+    background:white;
+    max-width:600px;
+    margin:auto;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+h1{
+    color:#0077b6;
+}
+
+#quote{
+    font-size:20px;
+    margin:20px 0;
+}
+
+button{
+    padding:10px 15px;
+    margin:5px;
+    border:none;
+    border-radius:5px;
+    background:#0077b6;
+    color:white;
+    cursor:pointer;
+}
+
+li{
+    list-style:none;
+    background:#f8f8f8;
+    margin:5px;
+    padding:10px;
+    border-radius:5px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Quote of the Day</h1>
+
+<p id="quote"></p>
+
+<button onclick="newQuote()">New Quote</button>
+
+<button onclick="saveFavorite()">❤️ Favorite</button>
+
+<button onclick="shareQuote()">📤 Share</button>
+
+<h2>Favorite Quotes</h2>
+
+<ul id="favorites"></ul>
+
+</div>
+
+<script>
+
+const quotes = [
+
+"Believe you can and you're halfway there.",
+
+"Success is not final, failure is not fatal.",
+
+"Dream big and dare to fail.",
+
+"Every day is a second chance.",
+
+"Push yourself because no one else will do it for you.",
+
+"Your future is created by what you do today.",
+
+"Stay positive, work hard, make it happen.",
+
+"Small steps every day lead to big results."
+
+];
+
+let currentQuote = "";
+
+function newQuote(){
+
+currentQuote =
+quotes[Math.floor(Math.random()*quotes.length)];
+
+document.getElementById("quote").innerText =
+currentQuote;
+
+}
+
+function saveFavorite(){
+
+let favorites =
+JSON.parse(localStorage.getItem("favorites")) || [];
+
+if(!favorites.includes(currentQuote)){
+
+favorites.push(currentQuote);
+
+localStorage.setItem(
+"favorites",
+JSON.stringify(favorites)
+);
+
+displayFavorites();
+
+}
+
+}
+
+function displayFavorites(){
+
+let favorites =
+JSON.parse(localStorage.getItem("favorites")) || [];
+
+let list =
+document.getElementById("favorites");
+
+list.innerHTML = "";
+
+favorites.forEach(q=>{
+
+let li = document.createElement("li");
+
+li.innerText = q;
+
+list.appendChild(li);
+
+});
+
+}
+
+function shareQuote(){
+
+if(navigator.share){
+
+navigator.share({
+
+title:"Quote of the Day",
+
+text:currentQuote
+
+});
+
+}else{
+
+alert("Sharing not supported on this device");
+
+}
+
+}
+
+newQuote();
+
+displayFavorites();
+
+</script>
+
+</body>
+</html>
