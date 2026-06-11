@@ -133,15 +133,36 @@ document.getElementById("favorites");
 
 list.innerHTML = "";
 
-favorites.forEach(q=>{
+favorites.forEach((q,index)=>{
 
 let li = document.createElement("li");
 
-li.innerText = q;
+li.innerHTML = `
+${q}
+<button onclick="deleteFavorite(${index})">
+❌ Delete
+</button>
+`;
 
 list.appendChild(li);
 
 });
+
+}
+
+function deleteFavorite(index){
+
+let favorites =
+JSON.parse(localStorage.getItem("favorites")) || [];
+
+favorites.splice(index,1);
+
+localStorage.setItem(
+"favorites",
+JSON.stringify(favorites)
+);
+
+displayFavorites();
 
 }
 
